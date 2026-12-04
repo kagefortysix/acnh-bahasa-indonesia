@@ -5,6 +5,7 @@ Terjemahan **Bahasa Indonesia 100% penuh** bergaya santai/casual untuk *Animal C
 
 👉 **Unduh paket siap pakai:**
 - **[GitHub Releases](https://github.com/kagefortysix/acnh-bahasa-indonesia/releases/latest)**
+- **[GameBanana](https://gamebanana.com/mods/750664)**
 
 ---
 
