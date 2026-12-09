@@ -571,7 +571,7 @@ WEEK_MAP: Dict[str, str] = {
 
 
 def _should_skip_msbt(name: str) -> bool:
-    return name in SKIP_MSBT_EXACT or name.startswith("MailCheck/")
+    return name in SKIP_MSBT_EXACT or name.startswith("MailCheck/") or name.startswith("kpp/Song/")
 
 
 def build_and_install_mod(db: TranslationDB, archives: Optional[Sequence[str]] = None) -> Dict[str, Tuple[int, int]]:
