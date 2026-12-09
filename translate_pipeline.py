@@ -660,9 +660,23 @@ def build_and_install_mod(db: TranslationDB, archives: Optional[Sequence[str]] =
                         arc_total += 1
                         arc_translated += 1
             else:
+                try:
+                    import polish_ui_intro as _pui
+                    file_overrides = _pui.FILE_SPECIFIC_OVERRIDES
+                except Exception:
+                    file_overrides = {}
                 for tmpl, tags in entries:
                     if is_translatable(tmpl):
                         arc_total += 1
+                        f_ovr = file_overrides.get((name, tmpl))
+                        if f_ovr is not None:
+                            tr_text, ok = normalize_and_validate_tags(tmpl, f_ovr)
+                            if ok:
+                                new_entries.append((tr_text, tags))
+                                arc_translated += 1
+                                if tr_text != tmpl:
+                                    file_changed = True
+                                continue
                         hit = cache.get(tmpl)
                         if hit is not None:
                             tr_text = hit[0]

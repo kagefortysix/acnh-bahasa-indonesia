@@ -6,3 +6,4 @@ __pycache__/
 *.zip
 review_*.json
 tutorials_dump.txt
+audit_*.txt
