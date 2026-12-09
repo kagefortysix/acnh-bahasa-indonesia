@@ -3,6 +3,9 @@
 Terjemahan **Bahasa Indonesia 100% penuh** bergaya santai/casual untuk *Animal Crossing: New Horizons* (**v3.0.3**, Title ID `01006F8002326000`).  
 *(Full 100% casual Indonesian localization for Animal Crossing: New Horizons v3.0.3, supporting Project Dodo / ACNHRecomp, Nintendo Switch CFW, and Emulators.)*
 
+> **Catatan Transparansi / AI Disclosure:** Mod terjemahan ini dibuat menggunakan **bantuan AI & terjemahan otomatis (*AI-assisted / machine translation*)** yang kemudian diproses ulang ke gaya bahasa santai, diproteksi glosarium istilah khas ACNH, serta dipoles dan direvisi secara bertahap.  
+> *(This translation mod was created with AI-assisted / machine translation, followed by automated casual-tone post-processing, glossary protection, and ongoing manual revisions.)*
+
 👉 **Unduh paket siap pakai:**
 - **[GitHub Releases](https://github.com/kagefortysix/acnh-bahasa-indonesia/releases/latest)**
 - **[GameBanana](https://gamebanana.com/mods/750664)**
