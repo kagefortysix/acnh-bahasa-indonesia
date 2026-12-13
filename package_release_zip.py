@@ -123,8 +123,9 @@ Cakupan        : 100% seluruh 11 arsip teks (3.086 file MSBT / 120.498 pesan)
     * kage46 (https://github.com/kagefortysix)
     * Repositori: https://github.com/kagefortysix/acnh-bahasa-indonesia
     * Dibangun menggunakan pipeline MSBT/SARC/RSTB kustom dengan bantuan
-      AI / terjemahan otomatis (AI-assisted) — v1.2 (Gaya Casual +
-      Glosarium Istilah ACNH + Proteksi Nama Karakter + Perbaikan UI/Dialog).
+      AI / terjemahan otomatis (AI-assisted) — v1.3 (Gaya Casual +
+      Glosarium Istilah ACNH + Proteksi Nama Karakter + Perbaikan UI/Dialog
+      + Hybrid Auto-Wrap & Reflow Baris Percakapan).
 - Referensi Teknis & Ekosistem:
     * Project Dodo (ACNHRecomp) oleh Nycolazs & seluruh kontributornya
       (https://github.com/Nycolazs/ProjectDodo)

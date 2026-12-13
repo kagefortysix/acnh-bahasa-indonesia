@@ -27,6 +27,7 @@ from typing import Dict, Iterable, List, Optional, Sequence, Set, Tuple
 
 import acnh_formats as af
 import glossary
+import line_reflow
 
 # ---- Paths -------------------------------------------------------------------
 
@@ -574,7 +575,11 @@ def _should_skip_msbt(name: str) -> bool:
     return name in SKIP_MSBT_EXACT or name.startswith("MailCheck/") or name.startswith("kpp/Song/")
 
 
-def build_and_install_mod(db: TranslationDB, archives: Optional[Sequence[str]] = None) -> Dict[str, Tuple[int, int]]:
+def build_and_install_mod(
+    db: TranslationDB,
+    archives: Optional[Sequence[str]] = None,
+    line_mode: str = "hybrid",
+) -> Dict[str, Tuple[int, int]]:
     """Build translated .sarc.zs files for archives that have cached translations, update RSTB, and install mod."""
     cache = db.load_all()
     target_archives = list(archives) if archives is not None else ALL_ARCHIVES
@@ -680,6 +685,10 @@ def build_and_install_mod(db: TranslationDB, archives: Optional[Sequence[str]] =
                         hit = cache.get(tmpl)
                         if hit is not None:
                             tr_text = hit[0]
+                            if line_mode != "none":
+                                tr_text = line_reflow.format_message_lines(
+                                    arc, name, tmpl, tr_text, tags, mode=line_mode
+                                )
                             tr_text, ok = normalize_and_validate_tags(tmpl, tr_text)
                             if ok:
                                 new_entries.append((tr_text, tags))
@@ -778,6 +787,7 @@ def main() -> None:
     ap.add_argument("--archive", type=str, help="Translate a single specific archive")
     ap.add_argument("--workers", type=int, default=6, help="Concurrent translation threads")
     ap.add_argument("--build-only", action="store_true", help="Only rebuild & install mod from existing cache")
+    ap.add_argument("--line-mode", choices=["hybrid", "reflow", "none"], default="hybrid", help="Dialogue line-break mode")
     ap.add_argument("--stats", action="store_true", help="Show cache statistics")
     ap.add_argument("--export-review", nargs=2, metavar=("ARCHIVE", "JSON"), help="Export archive translations for polish")
     ap.add_argument("--import-review", type=str, metavar="JSON", help="Import polished translations JSON")
@@ -796,16 +806,16 @@ def main() -> None:
             return
         if args.archive:
             translate_archives([args.archive], db, workers=args.workers)
-            build_and_install_mod(db)
+            build_and_install_mod(db, line_mode=args.line_mode)
             return
         if args.stage:
             print(f"=== STAGE {args.stage}: {', '.join(STAGES[args.stage])} ===", flush=True)
             translate_archives(STAGES[args.stage], db, workers=args.workers)
             print("=== Building & Installing Mod ===", flush=True)
-            build_and_install_mod(db)
+            build_and_install_mod(db, line_mode=args.line_mode)
             return
         if args.build_only:
-            build_and_install_mod(db)
+            build_and_install_mod(db, line_mode=args.line_mode)
             return
         ap.print_help()
     finally:

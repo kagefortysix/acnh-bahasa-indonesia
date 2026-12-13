@@ -23,6 +23,7 @@ Terjemahan **Bahasa Indonesia 100% penuh** bergaya santai/casual untuk *Animal C
 - **Nama Karakter & Istilah Khas ACNH Dipertahankan:**
   - Seluruh nama **villager**, **NPC spesial**, **catchphrase**, **gyroid**, **judul lagu K.K.**, **foto karakter (`Foto <Nama>`)**, dan **poster (`Poster <Nama>`)** dijaga tetap asli.
   - Istilah ikonik (*Bells, Poki, NookPhone, Nook Miles, Nook Miles Ticket, Nook Stop, Nook Shopping, Nook's Cranny, Able Sisters, Dodo Airlines, Dodo Code, Resident Services, Resident Representative, Critterpedia, Custom Design, PRO Design, Island Designer, Dream Address, DIY Recipe, Reactions, Campsite, The Roost, Photopia, Bug-Off, Fishing Tourney, Festivale, Bunny Day, Toy Day, Turkey Day, May Day, Stalk Market*, dll.) tetap dipertahankan agar familiar.
+- **Tata Letak Baris Percakapan Rapi (*Hybrid Auto-Wrap & Reflow*):** Baris tengah kalimat yang patah terlalu dini di balon percakapan (`TalkSNpc`, `TalkNNpc`, `Tutorials`, `TalkObj`, `TalkFtr`) dirapikan agar mengalir penuh menggunakan *auto-wrap* native ACNH, sementara kotak sistem, dialog, & surat (`TalkSys`, `Dialog`, `System`, `Mail`) di-*reflow* ulang dengan bobot lebar huruf proporsional.
 - **Validasi Biner Otomatis (`0` Error):** Seluruh tag kontrol MSBT (`0x000E` / `0x000F`), urutan hash SARC, artikel bahasa Inggris (`STR_Article.msbt` dibersihkan agar tidak muncul teks dempet), format tanggal (`STR_Day.msbt`), serta **`ResourceSizeTable.srsizetable`** sudah divalidasi ketat (`3.086/3.086` MSBT & `120.498/120.498` pesan lulus uji biner tanpa error).
 
 ---
@@ -73,7 +74,7 @@ Repo ini **tidak menyertakan file asli Nintendo** (`romfs`, `.sarc.zs`, atau `Re
    python casualize_id.py
    python fix_terms_and_names.py
    python polish_ui_intro.py
-   python translate_pipeline.py --build-only
+   python translate_pipeline.py --build-only --line-mode hybrid
    ```
 4. Kemas ulang menjadi paket `.zip` universal:
    ```bash
